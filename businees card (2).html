@@ -1,0 +1,647 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>কৃষক বাড়ি - ডিজিটাল বিজনেস কার্ড</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Noto+Serif+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #FCB040;
+    --dark: #3A3A3C;
+    --green: #0B9444;
+    --green-dark: #076B31;
+    --green-light: #14BC58;
+    --cream: #FDFAF3;
+    --white: #FFFFFF;
+    --text-muted: #6B6B6D;
+    --card-shadow: 0 20px 60px rgba(11,148,68,0.15), 0 4px 20px rgba(0,0,0,0.1);
+  }
+
+  body {
+    font-family: 'Hind Siliguri', sans-serif;
+    background: linear-gradient(135deg, #e8f5e9 0%, #f1f8e9 40%, #fff8e1 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .card-container {
+    width: 100%;
+    max-width: 420px;
+  }
+
+  /* ---- MAIN CARD ---- */
+  .card {
+    background: var(--white);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+    position: relative;
+  }
+
+  /* Header with organic pattern */
+  .card-header {
+    background: var(--dark);
+    padding: 28px 24px 22px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card-header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(11,148,68,0.15);
+  }
+  .card-header::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: -30px;
+    width: 140px; height: 140px;
+    border-radius: 50%;
+    background: rgba(252,176,64,0.08);
+  }
+
+  .leaf-deco {
+    position: absolute;
+    top: 10px; right: 20px;
+    font-size: 60px;
+    opacity: 0.06;
+  }
+
+  .header-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .logo-wrap {
+    width: 72px;
+    height: 72px;
+    border-radius: 16px;
+    background: #fff;
+    border: 2px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+
+  .logo-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    /* Remove black background by mixing */
+    filter: brightness(1.1) contrast(1.05);
+  }
+
+  .name-area { flex: 1; }
+
+  .owner-name {
+    font-family: 'Noto Serif Bengali', serif;
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.3;
+  }
+
+  .owner-name-en {
+    font-size: 12px;
+    color: rgba(255,255,255,0.55);
+    font-weight: 400;
+    margin-top: 1px;
+  }
+
+  .owner-title-badge {
+    display: inline-block;
+    margin-top: 6px;
+    background: rgba(252,176,64,0.18);
+    border: 1px solid rgba(252,176,64,0.4);
+    color: var(--gold);
+    font-size: 11px;
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-weight: 500;
+  }
+
+  .company-row {
+    margin-top: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .green-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--green-light);
+    border-radius: 50%;
+    flex-shrink: 0;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.3); }
+  }
+
+  .company-name {
+    font-family: 'Noto Serif Bengali', serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--green-light);
+  }
+
+  .company-name-en {
+    font-size: 11px;
+    color: rgba(255,255,255,0.4);
+    margin-left: 4px;
+  }
+
+  .category-tag {
+    margin-left: auto;
+    background: rgba(11,148,68,0.2);
+    border: 1px solid rgba(11,148,68,0.4);
+    color: var(--green-light);
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 20px;
+  }
+
+  /* Gold accent line */
+  .gold-line {
+    height: 3px;
+    background: linear-gradient(90deg, var(--green), var(--gold), var(--green));
+  }
+
+  /* Tagline bar */
+  .tagline-bar {
+    background: var(--cream);
+    padding: 10px 24px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-muted);
+    font-style: italic;
+    border-bottom: 1px solid #eee;
+  }
+
+  .tagline-bar span { color: var(--green); font-weight: 600; font-style: normal; }
+
+  /* Contact section */
+  .contact-section {
+    padding: 20px 24px 16px;
+  }
+
+  .section-label {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--text-muted);
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #eee;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 9px 0;
+    border-bottom: 1px solid #f5f5f5;
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.2s;
+  }
+
+  .contact-item:last-child { border-bottom: none; }
+  .contact-item:hover .contact-text { color: var(--green); }
+
+  .contact-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    flex-shrink: 0;
+  }
+
+  .icon-phone { background: #e8f5e9; }
+  .icon-email { background: #fff3e0; }
+  .icon-location { background: #fce4ec; }
+
+  .contact-label {
+    font-size: 10px;
+    color: var(--text-muted);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .contact-text {
+    font-size: 13.5px;
+    color: var(--dark);
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+
+  /* Action buttons */
+  .actions-section {
+    padding: 0 24px 20px;
+  }
+
+  .action-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 13px 16px;
+    border-radius: 14px;
+    border: none;
+    cursor: pointer;
+    font-family: 'Hind Siliguri', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    margin-bottom: 10px;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .action-btn:active { transform: scale(0.98); }
+
+  .btn-whatsapp {
+    background: #25D366;
+    color: white;
+  }
+
+  .btn-facebook {
+    background: #1877F2;
+    color: white;
+  }
+
+  .btn-bkash {
+    background: linear-gradient(135deg, #E2136E, #c1005b);
+    color: white;
+  }
+
+  .btn-email {
+    background: var(--dark);
+    color: white;
+  }
+
+  .btn-icon { font-size: 20px; }
+  .btn-text { flex: 1; text-align: left; line-height: 1.2; }
+  .btn-sub { font-size: 11px; font-weight: 400; opacity: 0.8; }
+  .btn-arrow { font-size: 16px; opacity: 0.7; }
+
+  /* QR Section */
+  .qr-section {
+    margin: 0 24px 20px;
+    background: var(--cream);
+    border-radius: 16px;
+    padding: 16px;
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    border: 1px solid #e8e8e8;
+  }
+
+  .qr-box {
+    background: white;
+    border-radius: 12px;
+    padding: 8px;
+    border: 1px solid #eee;
+    flex-shrink: 0;
+  }
+
+  .qr-box img { width: 80px; height: 80px; display: block; }
+
+  .qr-info { flex: 1; }
+  .qr-title { font-size: 13px; font-weight: 600; color: var(--dark); margin-bottom: 3px; }
+  .qr-sub { font-size: 11px; color: var(--text-muted); line-height: 1.5; }
+  .qr-number { font-size: 13px; font-weight: 600; color: #25D366; margin-top: 4px; }
+
+  /* Services */
+  .services-section {
+    padding: 0 24px 20px;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .service-pill {
+    background: #f0faf4;
+    border: 1px solid #c8e6c9;
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-size: 12px;
+    color: var(--green-dark);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .service-pill span { font-size: 14px; }
+
+  /* Footer */
+  .card-footer {
+    background: var(--dark);
+    padding: 14px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .address-footer {
+    font-size: 11px;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.5;
+  }
+
+  .address-footer strong {
+    display: block;
+    color: var(--gold);
+    font-size: 12px;
+    margin-bottom: 1px;
+  }
+
+  .share-btn {
+    background: var(--gold);
+    border: none;
+    border-radius: 10px;
+    padding: 9px 14px;
+    font-family: 'Hind Siliguri', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--dark);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.2s;
+    text-decoration: none;
+  }
+
+  .share-btn:hover { background: #e8a030; transform: translateY(-1px); }
+  .share-btn:active { transform: scale(0.97); }
+
+  /* Floating badge */
+  .organic-badge {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: var(--green);
+    color: white;
+    font-size: 9px;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+    z-index: 2;
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: var(--dark);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-family: 'Hind Siliguri', sans-serif;
+    transition: transform 0.3s ease;
+    z-index: 999;
+  }
+
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 440px) {
+    body { padding: 10px; background: linear-gradient(135deg, #e8f5e9 0%, #fff8e1 100%); }
+    .card { border-radius: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="card-container">
+  <div class="card">
+    <div class="organic-badge">🌿 ORGANIC</div>
+
+    <!-- HEADER -->
+    <div class="card-header">
+      <div class="leaf-deco">🌿</div>
+      <div class="header-top">
+        <div class="logo-wrap">
+          <img src="https://scontent.fdac157-1.fna.fbcdn.net/v/t39.30808-1/520403756_122131790090822793_2234350851892525751_n.jpg?stp=dst-jpg_s200x200_tt6&_nc_cat=106&ccb=1-7&_nc_sid=2d3e12&_nc_ohc=L-iLRQvMLWMQ7kNvwGIwJqK&_nc_oc=AdpK3CH8QsMrCddutD8Z8QjPYRe6mo76_U3-U3DYvxiijRRnZPycOtZc14zRxtKQpzY&_nc_zt=24&_nc_ht=scontent.fdac157-1.fna&_nc_gid=uxl2DbSc0Uu_1lUcNqZBXQ&_nc_ss=7b2a8&oh=00_Af-0NvAs2_uRvKUgb3LQsEBcvGsPtidHEDs9UhAPMdd8xA&oe=6A280480" alt="কৃষক বাড়ি লোগো">
+        </div>
+        <div class="name-area">
+          <div class="owner-name">কামরুজ্জামান (সজল)</div>
+          <div class="owner-name-en">Kamruzzaman Sazal</div>
+          <div class="owner-title-badge">স্বত্বাধিকারী · Proprietor</div>
+        </div>
+      </div>
+      <div class="company-row">
+        <div class="green-dot"></div>
+        <div class="company-name">কৃষক বাড়ি <span class="company-name-en">Krishak Bari</span></div>
+        <div class="category-tag">🌾 Food</div>
+      </div>
+    </div>
+
+    <!-- GOLD LINE -->
+    <div class="gold-line"></div>
+
+    <!-- TAGLINE -->
+    <div class="tagline-bar">
+      <span>প্রকৃতির কোল থেকে</span> — সতেজ ও বিশুদ্ধ খাদ্যপণ্য আপনার দরজায়
+    </div>
+
+    <!-- CONTACT -->
+    <div class="contact-section">
+      <div class="section-label">যোগাযোগ করুন</div>
+
+      <a class="contact-item" href="tel:+8801750369969">
+        <div class="contact-icon icon-phone">📞</div>
+        <div>
+          <div class="contact-label">মোবাইল / Mobile</div>
+          <div class="contact-text">+880 1750-369969</div>
+        </div>
+      </a>
+
+      <a class="contact-item" href="mailto:kamruzzamansazal1@gmail.com">
+        <div class="contact-icon icon-email">✉️</div>
+        <div>
+          <div class="contact-label">ইমেইল / Email</div>
+          <div class="contact-text">kamruzzamansazal1@gmail.com</div>
+        </div>
+      </a>
+
+      <div class="contact-item">
+        <div class="contact-icon icon-location">📍</div>
+        <div>
+          <div class="contact-label">ঠিকানা / Address</div>
+          <div class="contact-text">নওগাঁ, রাজশাহী</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACTION BUTTONS -->
+    <div class="actions-section">
+      <a class="action-btn btn-whatsapp" href="https://wa.me/8801750369969" target="_blank">
+        <span class="btn-icon">💬</span>
+        <span class="btn-text">
+          WhatsApp এ বার্তা দিন
+          <span class="btn-sub">সরাসরি চ্যাট শুরু করুন</span>
+        </span>
+        <span class="btn-arrow">›</span>
+      </a>
+
+      <a class="action-btn btn-facebook" href="https://www.facebook.com/KrishakBari.Organic/" target="_blank">
+        <span class="btn-icon">👍</span>
+        <span class="btn-text">
+          ফেসবুক পেজ ভিজিট করুন
+          <span class="btn-sub">KrishakBari.Organic</span>
+        </span>
+        <span class="btn-arrow">›</span>
+      </a>
+
+      <a class="action-btn btn-bkash" href="bkash://payment?number=01750369969" onclick="handleBkash(event)">
+        <span class="btn-icon">💳</span>
+        <span class="btn-text">
+          বিকাশে পেমেন্ট করুন
+          <span class="btn-sub">01750-369969</span>
+        </span>
+        <span class="btn-arrow">›</span>
+      </a>
+
+      <a class="action-btn btn-email" href="mailto:kamruzzamansazal1@gmail.com">
+        <span class="btn-icon">📧</span>
+        <span class="btn-text">
+          ইমেইল পাঠান
+          <span class="btn-sub">kamruzzamansazal1@gmail.com</span>
+        </span>
+        <span class="btn-arrow">›</span>
+      </a>
+    </div>
+
+    <!-- QR CODE -->
+    <div class="qr-section">
+      <div class="qr-box">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=80x80&data=https://wa.me/8801750369969&color=075e54&bgcolor=ffffff" alt="WhatsApp QR" onerror="this.style.display='none';document.getElementById('qr-fallback').style.display='block'">
+        <div id="qr-fallback" style="display:none;width:80px;height:80px;background:#e8f5e9;border-radius:6px;display:none;align-items:center;justify-content:center;font-size:30px">💬</div>
+      </div>
+      <div class="qr-info">
+        <div class="qr-title">WhatsApp QR কোড</div>
+        <div class="qr-sub">ক্যামেরা দিয়ে স্ক্যান করুন অথবা নম্বরে কল করুন</div>
+        <div class="qr-number">+880 1750-369969</div>
+      </div>
+    </div>
+
+    <!-- SERVICES -->
+    <div class="services-section">
+      <div class="section-label">আমাদের সেবা</div>
+      <div class="services-grid">
+        <div class="service-pill"><span>🚚</span> হোম ডেলিভারি</div>
+        <div class="service-pill"><span>🏡</span> সরাসরি কৃষক</div>
+        <div class="service-pill"><span>✅</span> বিশুদ্ধ ও প্রাকৃতিক</div>
+        <div class="service-pill"><span>💰</span> সাশ্রয়ী মূল্য</div>
+        <div class="service-pill"><span>📦</span> পাইকারি সুবিধা</div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="card-footer">
+      <div class="address-footer">
+        <strong>📍 ঠিকানা</strong>
+        নওগাঁ, রাজশাহী, বাংলাদেশ
+      </div>
+      <button class="share-btn" onclick="shareCard()">
+        📤 শেয়ার
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+function handleBkash(e) {
+  e.preventDefault();
+  // Try to open bKash app, fallback to copy number
+  const num = '01750369969';
+  try {
+    window.location.href = 'bkash://payment?number=' + num;
+    setTimeout(() => {
+      navigator.clipboard.writeText(num).then(() => {
+        showToast('✅ বিকাশ নম্বর কপি হয়েছে: ' + num);
+      }).catch(() => showToast('বিকাশ নম্বর: ' + num));
+    }, 800);
+  } catch(ex) {
+    showToast('বিকাশ নম্বর: ' + num);
+  }
+}
+
+function shareCard() {
+  const data = {
+    title: 'কৃষক বাড়ি - কামরুজ্জামান (সজল)',
+    text: 'কৃষক বাড়ি | নওগাঁ, রাজশাহী\nমোবাইল: 01750369969\nFacebook: https://www.facebook.com/KrishakBari.Organic/',
+    url: 'https://www.facebook.com/KrishakBari.Organic/'
+  };
+  if (navigator.share) {
+    navigator.share(data).catch(() => fallbackShare());
+  } else {
+    fallbackShare();
+  }
+}
+
+function fallbackShare() {
+  const text = 'কৃষক বাড়ি | কামরুজ্জামান (সজল)\nমোবাইল: 01750369969\nEmail: kamruzzamansazal1@gmail.com\nFacebook: https://www.facebook.com/KrishakBari.Organic/\nনওগাঁ, রাজশাহী';
+  navigator.clipboard.writeText(text).then(() => {
+    showToast('✅ কার্ডের তথ্য কপি হয়েছে!');
+  }).catch(() => showToast('শেয়ার করতে পারেননি'));
+}
+</script>
+
+</body>
+</html>
